@@ -1,0 +1,41 @@
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.hprof
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+
+# iOS / Xcode
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.dSYM/
+*.dSYM.zip
+.build/
+.swiftpm/
+
+# Sekrety i klucze (nigdy do repo)
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+Secrets.xcconfig
+.env
+*.p12
+*.mobileprovision
+
+# System
+.DS_Store
+Thumbs.db
