@@ -1,58 +1,66 @@
 package com.example.noteez.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+/** Poziom oświetlenia otoczenia. Później będzie go ustawiał czujnik. */
+enum class LightMode { DIM, NORMAL, BRIGHT }
+
+private fun scheme(
+    primary: Color,
+    secondary: Color,
+    tertiary: Color,
+    surface: Color,
+    surfaceAlt: Color,
+    text: Color,
+    textMuted: Color,
+    border: Color
+) = darkColorScheme(
+    primary = primary,
+    onPrimary = Black,
+    secondary = secondary,
+    onSecondary = Black,
+    tertiary = tertiary,
+    onTertiary = Black,
+    background = Black,
+    onBackground = text,
+    surface = surface,
+    onSurface = text,
+    surfaceVariant = surfaceAlt,
+    onSurfaceVariant = textMuted,
+    surfaceContainer = surface,
+    surfaceContainerHigh = surfaceAlt,
+    surfaceContainerHighest = surfaceAlt,
+    outline = border,
+    outlineVariant = border,
+    error = Danger,
+    onError = Black
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val DimColors = scheme(
+    DimPrimary, DimSecondary, DimTertiary,
+    NormalSurface, NormalSurfaceAlt, DimText, DimTextMuted, NormalBorder
+)
+private val NormalColors = scheme(
+    PearlAqua, MutedTeal, Celadon,
+    NormalSurface, NormalSurfaceAlt, NormalText, NormalTextMuted, NormalBorder
+)
+private val BrightColors = scheme(
+    BrightPrimary, BrightSecondary, BrightTertiary,
+    Black, Black, BrightText, BrightTextMuted, BrightBorder
 )
 
 @Composable
 fun NoteEzTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    mode: LightMode = LightMode.NORMAL,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val colors = when (mode) {
+        LightMode.DIM -> DimColors
+        LightMode.NORMAL -> NormalColors
+        LightMode.BRIGHT -> BrightColors
     }
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    MaterialTheme(colorScheme = colors, typography = Typography, content = content)
 }

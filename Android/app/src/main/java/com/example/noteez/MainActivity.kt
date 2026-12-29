@@ -14,13 +14,17 @@ import androidx.compose.ui.Modifier
 import com.example.noteez.ui.PairingScreen
 import com.example.noteez.ui.PairingViewModel
 import com.example.noteez.ui.theme.NoteEzTheme
+import androidx.activity.SystemBarStyle
 
 class MainActivity : ComponentActivity() {
     private val viewModel: PairingViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        )
         setContent {
             NoteEzTheme {
                 val state by viewModel.state.collectAsState()
