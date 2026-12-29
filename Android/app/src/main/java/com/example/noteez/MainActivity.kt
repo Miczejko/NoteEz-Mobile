@@ -4,44 +4,37 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import com.example.noteez.ui.PairingScreen
+import com.example.noteez.ui.PairingViewModel
 import com.example.noteez.ui.theme.NoteEzTheme
 
 class MainActivity : ComponentActivity() {
+    private val viewModel: PairingViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             NoteEzTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                val state by viewModel.state.collectAsState()
+                Scaffold(modifier = Modifier.fillMaxSize()) { padding ->
+                    PairingScreen(
+                        state = state,
+                        onCodeChange = viewModel::onCodeChange,
+                        onPair = viewModel::pair,
+                        onRetry = viewModel::checkConnection,
+                        onUnpair = { viewModel.unpair() },
+                        modifier = Modifier.padding(padding)
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    NoteEzTheme {
-        Greeting("Android")
     }
 }
